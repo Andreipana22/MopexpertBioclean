@@ -6,29 +6,66 @@
 <title>MopexpertBioclean</title>
 
 <style>
+html{
+scroll-behavior:smooth;
+}
 
 body{
-font-family: Arial, sans-serif;
+font-family:Arial,sans-serif;
 margin:0;
 background:#f5f5f5;
+color:#222;
+line-height:1.6;
 }
 
 header{
-background:#1c591f;
+background-image:
+linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+url("fundal.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
 color:white;
-padding:60px 20px;
+padding:120px 20px;
 text-align:center;
+position:relative;
 }
 
 header h1{
+font-size:42px;
+margin:10px 0;
+}
+
+header h1::after{
+content:"";
+display:block;
+width:80px;
+height:4px;
+background:#25D366;
+margin:12px auto 0;
+border-radius:3px;
+}
+
+header p{
 margin:0;
-font-size:40px;
+font-size:18px;
+}
+
+.logo{
+width:160px;
+position:absolute;
+top:15px;
+left:15px;
 }
 
 nav{
 background:#1B5E20;
 padding:15px;
 text-align:center;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 10px rgba(0,0,0,0.15);
 }
 
 nav a{
@@ -36,159 +73,539 @@ color:white;
 margin:0 15px;
 text-decoration:none;
 font-weight:bold;
+font-size:18px;
 }
 
 section{
-max-width:1000px;
+max-width:1100px;
 margin:auto;
-padding:50px 20px;
+padding:55px 20px;
+text-align:center;
+}
+
+h2{
+font-size:38px;
+margin-bottom:25px;
+}
+
+h2::after{
+content:"";
+display:block;
+width:60px;
+height:4px;
+background:#25D366;
+margin:10px auto 0;
+border-radius:3px;
+}
+
+.buton{
+display:inline-block;
+margin-top:15px;
+padding:14px 30px;
+border-radius:8px;
+color:white;
+font-weight:bold;
+text-decoration:none;
+font-size:18px;
+transition:all 0.3s ease;
+}
+
+.buton:hover{
+opacity:0.95;
+transform:translateY(-2px);
+}
+
+.suna{
+background:#118c3e;
+}
+
+.whatsappbtn{
+background:#25D366;
+}
+
+.secundar{
+background:#1B5E20;
 }
 
 .servicii{
 display:flex;
 flex-wrap:wrap;
 gap:20px;
+align-items:stretch;
+}
+
+.card-link{
+text-decoration:none;
+color:inherit;
+display:block;
+flex:1 1 calc(50% - 20px);
+min-width:260px;
 }
 
 .card{
 background:white;
 padding:25px;
-border-radius:10px;
-flex:1;
-min-width:220px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+height:100%;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h3{
+margin-top:0;
+margin-bottom:10px;
+font-size:26px;
+}
+
+.card p{
+margin:0;
+font-size:17px;
+}
+
+.info-box,
+.contact,
+.calculator-box,
+.preturi-box{
+background:white;
+padding:30px;
+border-radius:12px;
 box-shadow:0 5px 15px rgba(0,0,0,0.1);
 }
 
-.contact{
-background:white;
-padding:30px;
-border-radius:10px;
+.preturi-grid{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+margin-top:20px;
+align-items:stretch;
+}
+
+.pret-card{
+background:#fff;
+padding:25px;
+border-radius:12px;
+flex:1 1 calc(50% - 20px);
+min-width:260px;
 box-shadow:0 5px 15px rgba(0,0,0,0.1);
+scroll-margin-top:100px;
+}
+
+.pret{
+font-size:26px;
+font-weight:bold;
+color:#118c3e;
+margin:10px 0;
+}
+
+.calculator-box{
+max-width:500px;
+margin:auto;
+}
+
+.calculator-box input{
+width:100%;
+padding:12px;
+font-size:16px;
+margin:10px 0 15px 0;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+
+.calculator-box button{
+padding:12px 25px;
+font-size:16px;
+background:#25D366;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.calculator-box button:hover{
+opacity:0.95;
+}
+
+#rezultat{
+margin-top:18px;
+font-size:20px;
+font-weight:bold;
+color:#118c3e;
+}
+
+.contact{
+font-size:18px;
+line-height:1.8;
 }
 
 footer{
 background:#333;
 color:white;
 text-align:center;
+padding:30px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+animation:pulse 1.5s infinite;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+z-index:1000;
+}
+
+.whatsapp img{
+width:35px;
+height:35px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+@media (max-width:768px){
+
+header{
+padding:90px 15px 70px 15px;
+}
+
+header h1{
+font-size:32px;
+line-height:1.2;
+margin-top:20px;
+}
+
+header p{
+font-size:16px;
+}
+
+.logo{
+width:120px;
+top:10px;
+left:10px;
+}
+
+.buton{
+padding:12px 22px;
+font-size:16px;
+}
+
+nav{
+padding:12px 10px;
+}
+
+nav a{
+display:inline-block;
+margin:5px 10px;
+font-size:16px;
+}
+
+section{
+padding:35px 15px;
+}
+
+h2{
+font-size:28px;
+}
+
+.servicii,
+.preturi-grid{
+flex-direction:column;
+gap:15px;
+}
+
+.card-link,
+.pret-card{
+width:100%;
+min-width:unset;
+}
+
+.card{
 padding:20px;
 }
 
-</style>
+.card h3{
+font-size:22px;
+}
 
+.card p,
+.contact{
+font-size:16px;
+}
+
+.info-box,
+.contact,
+.calculator-box,
+.preturi-box{
+padding:22px;
+}
+
+.whatsapp{
+width:55px;
+height:55px;
+bottom:15px;
+right:15px;
+}
+
+.whatsapp img{
+width:30px;
+height:30px;
+}
+
+}
+</style>
 </head>
 
 <body>
 
 <header>
-<a href="tel:40728259837" 
-style="
-display:inline-block;
-margin-top:20px;
-background:white;
-color:#1B5E20;
-padding:15px 30px;
-font-size:18px;
-font-weight:bold;
-text-decoration:none;
-border-radius:8px;
-">
-Suna acum
-</a>
-<img src="logo.png" style="width:120px;">
+
+<img src="logo.png" class="logo" alt="Logo MopexpertBioclean">
+
+<a href="tel:40728259837" class="buton suna">Sună acum</a>
+<br>
+<a href="https://wa.me/40728259837" class="buton whatsappbtn">Scrie pe WhatsApp</a>
+
 <h1>MopexpertBioclean</h1>
-<p>Servicii profesionale de curatenie</p>
+<p>Servicii profesionale de curățenie în Ploiești, București și Câmpina</p>
+
 </header>
 
 <nav>
-
 <a href="#servicii">Servicii</a>
+<a href="#preturi">Prețuri</a>
+<a href="#calculator">Calculator</a>
 <a href="#contact">Contact</a>
-
 </nav>
 
 <section id="servicii">
-
 <h2>Serviciile noastre</h2>
 
 <div class="servicii">
 
-<ul>
-
-<li>Curatenie apartamente</li>
-<li>Curatenie case</li>
-<li>Curatenie birouri</li>
-<li>Curatenie spatii comerciale</li>
-<li>Curatenie spatii industriale</li>
-<li>Curatare canapele si covoare la domiciliu</li>
-<li>Curatenie dupa renovare</li>
-<li>Spalare geamuri</li>
-
-</ul>
+<a href="#pret-apartamente" class="card-link">
+<div class="card">
+<h3>Curățenie apartamente</h3>
+<p>Curățenie completă pentru locuințe.</p>
 </div>
+</a>
+
+<a href="#pret-case" class="card-link">
+<div class="card">
+<h3>Curățenie case</h3>
+<p>Servicii profesionale pentru case.</p>
+</div>
+</a>
+
+<a href="#pret-birouri" class="card-link">
+<div class="card">
+<h3>Curățenie birouri</h3>
+<p>Mediu curat pentru angajați.</p>
+</div>
+</a>
+
+<a href="#pret-spatii-comerciale" class="card-link">
+<div class="card">
+<h3>Spații comerciale</h3>
+<p>Curățenie pentru magazine.</p>
+</div>
+</a>
+
+<a href="#pret-spatii-industriale" class="card-link">
+<div class="card">
+<h3>Spații industriale</h3>
+<p>Curățenie pentru hale și depozite.</p>
+</div>
+</a>
+
+<a href="#pret-canapele" class="card-link">
+<div class="card">
+<h3>Curățare canapele</h3>
+<p>Curățare profesională la domiciliu.</p>
+</div>
+</a>
+
+<a href="#pret-renovare" class="card-link">
+<div class="card">
+<h3>Curățenie după renovare</h3>
+<p>Curățenie completă după lucrări.</p>
+</div>
+</a>
+
+<a href="#pret-geamuri" class="card-link">
+<div class="card">
+<h3>Spălare geamuri / vitrine</h3>
+<p>Curățare geamuri și vitrine.</p>
+</div>
+</a>
 
 </div>
+</section>
 
 <section>
-
 <h2>Despre MopexpertBioclean</h2>
 
+<div class="info-box">
 <p>
-MopexpertBioclean ofera servicii profesionale de curatenie pentru locuinte,
-birouri, spatii comerciale si industriale in Ploiesti si Bucuresti.
+MopexpertBioclean oferă servicii profesionale de curățenie pentru locuințe,
+birouri, spații comerciale și industriale în Ploiești, București și Câmpina.
 </p>
 
 <p>
-Echipa noastra foloseste echipamente moderne si solutii eficiente pentru a
-asigura un mediu curat, sigur si igienizat pentru clientii nostri.
+Echipa noastră folosește echipamente moderne și soluții eficiente pentru a
+asigura un mediu curat, sigur și igienizat pentru clienții noștri.
 </p>
+</div>
+</section>
 
+<section id="preturi">
+<h2>Prețuri orientative</h2>
+
+<div class="preturi-box">
 <p>
-Executam curatenie generala, curatenie dupa renovare, curatare canapele si
-covoare la domiciliu, precum si servicii complete pentru spatii comerciale
-si industriale.
+Prețurile sunt orientative și pot varia în funcție de suprafață, gradul de murdărie,
+locație și tipul serviciului.
 </p>
 
+<div class="preturi-grid">
+
+<div class="pret-card" id="pret-apartamente">
+<h3>Curățenie apartamente</h3>
+<p class="pret">de la 300 lei</p>
+<p>Preț mediu pentru Ploiești, București și Câmpina.</p>
+</div>
+
+<div class="pret-card" id="pret-case">
+<h3>Curățenie case</h3>
+<p class="pret">de la 8 lei/mp</p>
+<p>În funcție de suprafață și complexitate.</p>
+</div>
+
+<div class="pret-card" id="pret-birouri">
+<h3>Curățenie birouri</h3>
+<p class="pret">de la 3 lei/mp</p>
+<p>Tarif orientativ pentru birouri și sedii.</p>
+</div>
+
+<div class="pret-card" id="pret-spatii-comerciale">
+<h3>Spații comerciale</h3>
+<p class="pret">de la 3 lei/mp</p>
+<p>Pentru magazine, showroom-uri și alte spații comerciale.</p>
+</div>
+
+<div class="pret-card" id="pret-spatii-industriale">
+<h3>Spații industriale</h3>
+<p class="pret">ofertă personalizată</p>
+<p>Prețul depinde de suprafață și condițiile locației.</p>
+</div>
+
+<div class="pret-card" id="pret-canapele">
+<h3>Curățare canapele</h3>
+<p class="pret">de la 180 lei</p>
+<p>În funcție de dimensiune și gradul de murdărie.</p>
+</div>
+
+<div class="pret-card" id="pret-renovare">
+<h3>Curățenie după renovare</h3>
+<p class="pret">de la 7 lei/mp</p>
+<p>În funcție de dificultatea lucrării.</p>
+</div>
+
+<div class="pret-card" id="pret-geamuri">
+<h3>Spălare geamuri / vitrine</h3>
+<p class="pret">de la 4 lei/mp</p>
+<p>Pentru geamuri, vitrine și suprafețe din sticlă.</p>
+</div>
+
+</div>
+
+<a href="https://wa.me/40728259837?text=Buna%20ziua,%20doresc%20o%20oferta%20personalizata%20pentru%20servicii%20de%20curatenie." class="buton secundar">
+Solicită ofertă personalizată
+</a>
+
+</div>
+</section>
+
+<section id="calculator">
+<h2>Calculator estimare preț</h2>
+
+<div class="calculator-box">
+<p>Introdu suprafața aproximativă în metri pătrați:</p>
+
+<input type="number" id="mp" placeholder="Ex: 80">
+
+<button onclick="calculeaza()">Calculează</button>
+
+<p id="rezultat"></p>
+
+<a id="butonWhatsappCalcul" href="https://wa.me/40728259837" class="buton whatsappbtn" style="display:none;">
+Trimite estimarea pe WhatsApp
+</a>
+</div>
 </section>
 
 <section id="contact">
-<p><b>Zona deservita:</b> Ploiesti si Bucuresti</p>
+<h2>Contact</h2>
+
+<div class="contact">
+<p><b>Telefon:</b> <a href="tel:40728259837">0728 259 837</a></p>
+<p><b>Email:</b> <a href="mailto:mopexpertbioclean@gmail.com">mopexpertbioclean@gmail.com</a></p>
+<p><b>Oraș:</b> Ploiești / Prahova</p>
+<p><b>Zone deservite:</b> Ploiești • București • Câmpina</p>
+
 <h3>Program</h3>
 <p>Luni - Vineri: 08:00 - 18:00</p>
 <p>Sâmbătă: 09:00 - 14:00</p>
 
-<h3>Zone deservite</h3>
-<p>Ploiesti si imprejurimi</p>
-<h2>Contact</h2>
-
-<div class="contact">
-
-<p><b>Telefon:</b> <a href="tel:407xxxxxxxx">07xx xxx xxx</a></p>
-<p><b>Email:</b> contact@firma.ro</p>
-<p><b>Oras:</b> Ploiesti/Prahova</p>
-
+<a href="https://wa.me/40728259837" class="buton whatsappbtn">Cere ofertă pe WhatsApp</a>
 </div>
-
 </section>
 
 <footer>
-
-<p>© 2026 Firma Mea de Curatenie</p>
-
+<p><b>MopexpertBioclean</b></p>
+<p>Servicii profesionale de curățenie</p>
+<p>Ploiești • București • Câmpina</p>
+<p>© 2026 MopexpertBioclean</p>
 </footer>
 
-<a href="https://wa.me/40728259837" target="_blank"
-style="
-position:fixed;
-bottom:20px;
-right:20px;
-background:#25D366;
-color:white;
-font-size:20px;
-padding:15px 20px;
-border-radius:50px;
-text-decoration:none;
-box-shadow:0 4px 10px rgba(0,0,0,0.3);
-">
-WhatsApp
+<a href="https://wa.me/40728259837" target="_blank" class="whatsapp" aria-label="WhatsApp">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
 </a>
+
+<script>
+function calculeaza(){
+let mp = document.getElementById("mp").value;
+let rezultat = document.getElementById("rezultat");
+let butonWhatsapp = document.getElementById("butonWhatsappCalcul");
+
+if(mp === "" || mp <= 0){
+rezultat.innerHTML = "Introdu o suprafață validă.";
+butonWhatsapp.style.display = "none";
+return;
+}
+
+let pret = mp * 7;
+rezultat.innerHTML = "Estimare aproximativă: " + pret + " lei";
+
+let mesaj = "Bună ziua, doresc o ofertă pentru aproximativ " + mp + " mp. Estimarea văzută pe site este de " + pret + " lei.";
+butonWhatsapp.href = "https://wa.me/40728259837?text=" + encodeURIComponent(mesaj);
+butonWhatsapp.style.display = "inline-block";
+}
+</script>
+
+</body>
 </html>
